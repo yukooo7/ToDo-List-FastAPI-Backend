@@ -26,3 +26,4 @@ def create_access_token(*, subject: str, expires_delta: Optional[timedelta] = No
     to_encode = {"sub": subject, "exp": expire}
     return jwt.encode(to_encode, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)
 
+

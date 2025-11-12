@@ -2,7 +2,7 @@ from fastapi import FastAPI
 
 from app.core.config import get_settings
 from app.core.logging_config import configure_logging
-from app.core.middleware import PanicCatcherMiddleware
+from app.core.middleware import PanicCatcherMiddleware, AuthMiddleware
 from app.handler.router import api_router
 
 
@@ -14,5 +14,6 @@ app = FastAPI(
 )
 
 app.add_middleware(PanicCatcherMiddleware)
+app.add_middleware(AuthMiddleware)
 app.include_router(api_router)
 
