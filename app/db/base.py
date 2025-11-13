@@ -7,7 +7,8 @@ class Base(DeclarativeBase):
 
 # Import models for Alembic's autogeneration discovery.
 from app.models.user import User  # noqa: E402,F401
+from app.models.task import Task  # noqa: E402,F401
 
 
-__all__ = ("Base", "User")
+__all__ = ("Base", "User", "Task")
 

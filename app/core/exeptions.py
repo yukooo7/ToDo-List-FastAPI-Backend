@@ -1,4 +1,3 @@
-# app/core/exceptions.py
 from fastapi import HTTPException, status
 
 class AppException(HTTPException):
@@ -13,22 +12,4 @@ class TaskNotFound(AppException):
         super().__init__(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Задача не найдена"
-        )
-
-
-class PermissionDenied(AppException):
-    """Ошибка: пользователь не имеет доступа к задаче"""
-    def __init__(self):
-        super().__init__(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Доступ запрещён"
-        )
-
-
-class InvalidData(AppException):
-    """Ошибка: некорректные данные при создании/обновлении"""
-    def __init__(self):
-        super().__init__(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Неверные данные"
         )

@@ -1,5 +1,5 @@
-from sqlalchemy import select
-from sqlalchemy.orm import Session, and_
+from sqlalchemy import select, and_
+from sqlalchemy.orm import Session
 from typing import List
 from app.models.task import Task
 from app.schemas.task import TaskOut
@@ -17,4 +17,3 @@ def get_task_by_title(db: Session, title:str, user_id: int) -> List[TaskOut]:
         return []
     return [TaskOut.model_validate(i) for i in result]
     
-    # Product.name.ilike(f'%{title.strip()}%')))

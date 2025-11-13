@@ -1,8 +1,8 @@
 from typing import Optional
 from app.schemas.task import TaskUpdate, TaskOut
 from app.models.task import Task
-from sqlalchemy.orm import Session, and_
-from sqlalchemy import select
+from sqlalchemy.orm import Session
+from sqlalchemy import select, and_
 from app.core.exeptions import TaskNotFound
 
 
@@ -16,7 +16,7 @@ def update_task_put(db: Session, task_id: int, user_id: int, data: TaskUpdate)->
     
     if result is None:
         raise TaskNotFound()
-    for k, v in data.items():
+    for k, v in data.model_dump().items():
         setattr(result, k, v)
     
     db.commit()

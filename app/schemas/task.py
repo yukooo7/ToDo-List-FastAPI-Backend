@@ -4,12 +4,12 @@ from datetime import datetime
 
 class CreateTask(BaseModel):
     title: str = Field(..., min_length=1, max_length= 128)
-    discription: str = Field(..., min_length=1)
+    discripton: str = Field(..., min_length=1)
     user_id: int 
 
 class TaskOut(BaseModel):
     title: str
-    discription: str
+    discripton: str
     status: bool
     created_at: datetime
     user_id: int
@@ -19,5 +19,5 @@ class TaskOut(BaseModel):
     }
 class TaskUpdate(BaseModel):
     title: str = Field(min_length=1, max_length= 128)
-    discription: str = Field(min_length=1)
+    discripton: str = Field(min_length=1)
     status: bool 

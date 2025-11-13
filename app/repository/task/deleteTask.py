@@ -1,5 +1,5 @@
-from sqlalchemy import select
-from sqlalchemy.orm import Session, and_
+from sqlalchemy import select, and_
+from sqlalchemy.orm import Session
 from app.models.task import Task
 from app.core.exeptions import TaskNotFound
 
@@ -16,4 +16,4 @@ def delete_task(db: Session, task_id: int, user_id: int)-> bool:
         raise TaskNotFound
     db.delete(result)
     db.commit()
-    return {"Удалеине успешно": True}
+    return  True
