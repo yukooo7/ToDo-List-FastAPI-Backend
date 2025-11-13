@@ -1,6 +1,6 @@
 ## Автор
 
-- Akhmedov Jacob — [github.com/Jacobamv](https://github.com/Jacobamv) · jecob.akhmedov@gmail.com
+- Yusuf Qiyomzoda — (https://github.com/yukooo7) · usufmuratov97@gmail.com
 
 ## Структура Проекта
 
@@ -75,4 +75,5 @@
 
 - `LOG_DESTINATION` — `stdout` (по умолчанию), `file` или `both` для выбора вывода.
 - `LOG_FILE_PATH` — путь к файлу логов, обязателен при `LOG_DESTINATION=file|both`.
+
 - При отсутствии `.env` настройки читаются из системных переменных окружения.
